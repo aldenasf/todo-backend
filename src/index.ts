@@ -1,7 +1,11 @@
 import { Elysia } from "elysia";
 import { db } from "./db/knex";
+import { todo } from "./modules/todo/handler";
 
-const app = new Elysia().get("/", () => "Hello Elysia").listen(3000);
+const app = new Elysia()
+    .use(todo)
+    .get("/", () => "Hello Elysia")
+    .listen(3000);
 
 db.raw("SELECT 1")
     .then(() => {
