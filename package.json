@@ -6,7 +6,8 @@
     "dev": "bun run --watch src/index.ts"
   },
   "dependencies": {
-    "elysia": "latest"
+    "elysia": "latest",
+    "knex": "^3.3.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
