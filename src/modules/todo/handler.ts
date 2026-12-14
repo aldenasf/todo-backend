@@ -96,6 +96,41 @@ export const todo = new Elysia({ prefix: "/todo" })
             }),
         },
     )
+    .put(
+        "/:id",
+        async ({ body, params, set }) => {
+            try {
+                const id = params.id;
+
+                const row = await db("todos").where({ id }).first();
+
+                if (!row) {
+                    set.status = "Not Found";
+                    return res(false, "Item not found");
+                }
+
+                const result = await db("todos")
+                    .where({ id })
+                    .update({
+                        title: body.title,
+                        completed: body.completed,
+                    })
+                    .returning("*");
+
+                set.status = "OK";
+                return res(true, "Item updated successfully", result);
+            } catch (err) {
+                set.status = "Internal Server Error";
+                return res(false, "Failed to update item", err);
+            }
+        },
+        {
+            body: t.Object({
+                title: t.String(),
+                completed: t.Boolean(),
+            }),
+        },
+    )
     .delete("/:id", async ({ params, set }) => {
         try {
             const id = params.id;
