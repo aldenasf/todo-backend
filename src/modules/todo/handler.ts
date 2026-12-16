@@ -10,15 +10,38 @@ function res(success: boolean, message: string, data?: any) {
 }
 
 export const todo = new Elysia({ prefix: "/todo" })
-    .get("/", async ({ set }) => {
-        try {
-            const todos = await db("todos").select("*");
-            return res(true, "Items fetched successfully", todos);
-        } catch (err) {
-            set.status = "Internal Server Error";
-            return res(false, "Failed to fetch items", err);
-        }
-    })
+    .get(
+        "/",
+        async ({ query, set }) => {
+            try {
+                const todos = await db("todos")
+                    .select("*")
+                    .orderBy(query.sortBy, query.order);
+                return res(true, "Items fetched successfully", todos);
+            } catch (err) {
+                set.status = "Internal Server Error";
+                return res(false, "Failed to fetch items", err);
+            }
+        },
+        {
+            query: t.Object({
+                sortBy: t.Optional(
+                    t.UnionEnum([
+                        "id",
+                        "title",
+                        "completed",
+                        "created_at",
+                        "updated_at",
+                    ]),
+                ),
+                order: t.Optional(
+                    t.UnionEnum(["asc", "desc"], {
+                        default: "asc",
+                    }),
+                ),
+            }),
+        },
+    )
     .post(
         "/",
         async ({ body, set }) => {
