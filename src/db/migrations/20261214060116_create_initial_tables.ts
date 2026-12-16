@@ -5,7 +5,7 @@ export async function up(knex: Knex): Promise<void> {
         table.increments("id").primary();
         table.string("title").notNullable();
         table.boolean("completed").defaultTo(false);
-        table.timestamps();
+        table.timestamps(true, true);
     });
 }
 
