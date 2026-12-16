@@ -5,7 +5,7 @@ import { todo } from "./modules/todo/handler";
 const app = new Elysia()
     .use(todo)
     .get("/", () => "Hello Elysia")
-    .listen(3000);
+    .listen(Number(process.env.PORT));
 
 db.raw("SELECT 1")
     .then(() => {
